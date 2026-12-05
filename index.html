@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot Me In · Parties de soccer ouvertes à Montréal</title>
+<meta name="description" content="Rejoins une partie de soccer près de chez toi, sans groupe et sans saison à payer d'avance. Pilote à Montréal.">
+<style>
+  :root {
+    --pitch: #0E3B2E; --acc: #15803D; --acc-d: #106631; --mint: #8EE3AE; --mint-l: #DCF2E3;
+    --ink: #111827; --muted: #4B5563; --line: #E3E6EA; --soft: #F3F6F4; --white: #fff;
+    --r: 14px; --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink); line-height: 1.55; font-size: 17px; background: var(--white); }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); margin: 0 0 10px; }
+  h1, h2, h3 { line-height: 1.15; margin: 0 0 14px; font-weight: 600; }
+  h1 { font-size: clamp(34px, 5.2vw, 54px); letter-spacing: -.01em; }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); }
+  h3 { font-size: 19px; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  section { padding: 72px 0; }
+
+  /* Boutons */
+  .btn { display: inline-block; padding: 14px 22px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 2px solid transparent; transition: background .15s, color .15s; }
+  .btn-primary { background: var(--acc); color: var(--white); }
+  .btn-primary:hover, .btn-primary:focus-visible { background: var(--acc-d); }
+  .btn-ghost { border-color: var(--ink); color: var(--ink); }
+  .btn-ghost:hover, .btn-ghost:focus-visible { background: var(--ink); color: var(--white); }
+  .btn-light { background: var(--mint); color: var(--pitch); }
+  .btn-light:hover, .btn-light:focus-visible { background: var(--white); }
+  :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+
+  /* En-tête */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; text-decoration: none; }
+  .logo-mark { width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid var(--acc); position: relative; }
+  .logo-mark::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2.5px; margin-left: -1.25px; background: var(--acc); }
+  .logo-mark::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--acc); }
+  .tagline { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); letter-spacing: .02em; line-height: 1.1; }
+  nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
+  nav a.link { text-decoration: none; color: var(--muted); }
+  nav a.link:hover { color: var(--ink); }
+  nav .btn { padding: 9px 16px; font-size: 14px; }
+
+  /* Héros */
+  .hero { padding: 56px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 34em; }
+  .price { display: inline-flex; align-items: baseline; gap: 10px; background: var(--mint-l); color: var(--pitch); border-radius: 10px; padding: 8px 14px; margin: 6px 0 22px; font-weight: 600; }
+  .price s { color: var(--muted); font-weight: 400; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+  .small { font-size: 14px; color: var(--muted); }
+
+  /* Téléphone */
+  .phone { width: 290px; max-width: 100%; margin: 0 auto; border: 3px solid var(--ink); border-radius: 36px; padding: 18px 16px 22px; background: var(--white); box-shadow: 0 18px 40px rgba(14,59,46,.12); }
+  .notch { width: 70px; height: 7px; border-radius: 9px; background: var(--line); margin: 0 auto 14px; }
+  .phone .t { font-size: 13px; font-weight: 600; margin: 0 0 8px; }
+  .phone svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+  .card b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .card span { display: block; font-size: 12.5px; color: var(--muted); }
+  .card .p { color: var(--acc); font-weight: 700; font-size: 15px; margin-top: 8px; }
+  .phone .btn { display: block; text-align: center; padding: 11px; font-size: 14px; }
+  .mock-note { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+  /* Problème */
+  .problem { background: var(--soft); }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 28px; }
+  .tile { background: var(--white); border-radius: var(--r); padding: 22px; }
+  .tile h3 { font-size: 17px; }
+  .tile p { font-size: 15px; color: var(--muted); margin: 0; }
+
+  /* Étapes */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 30px; counter-reset: s; }
+  .step { border-top: 4px solid var(--acc); padding-top: 18px; }
+  .step::before { counter-increment: s; content: counter(s); display: block; font-size: 40px; font-weight: 700; color: var(--acc); line-height: 1; margin-bottom: 10px; }
+  .step p { color: var(--muted); font-size: 16px; }
+
+  /* Avantages */
+  .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+  .benefit { border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+  .benefit p { color: var(--muted); font-size: 15px; margin: 0; }
+
+  /* Comparaison */
+  .compare { width: 100%; border-collapse: collapse; margin-top: 26px; font-size: 15px; }
+  .compare th, .compare td { padding: 13px 12px; border-bottom: 1px solid var(--line); text-align: center; }
+  .compare th:first-child, .compare td:first-child { text-align: left; }
+  .compare thead th { font-size: 13px; color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--ink); }
+  .compare .us { background: var(--mint-l); color: var(--pitch); font-weight: 700; }
+  .yes { color: var(--acc); font-weight: 700; }
+  .no { color: #9CA3AF; }
+  .table-scroll { overflow-x: auto; }
+
+  /* Centres */
+  .centres { background: var(--pitch); color: var(--white); position: relative; overflow: hidden; }
+  .centres::after { content: ""; position: absolute; right: -140px; top: 50%; width: 340px; height: 340px; margin-top: -170px; border-radius: 50%; border: 2px solid rgba(255,255,255,.12); }
+  .centres .eyebrow { color: var(--mint); }
+  .centres p { color: #C5D5CD; }
+  .centres ul { list-style: none; padding: 0; margin: 24px 0 28px; max-width: 40em; }
+  .centres li { padding: 12px 0 12px 30px; border-bottom: 1px solid rgba(255,255,255,.12); position: relative; color: #E6EFEA; }
+  .centres li::before { content: ""; position: absolute; left: 0; top: 20px; width: 14px; height: 3px; background: var(--mint); }
+  .centres li strong { color: var(--white); }
+
+  /* Pourquoi */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
+  .quote { border-left: 4px solid var(--acc); padding: 4px 0 4px 20px; font-size: 19px; }
+  .pending { border: 2px dashed var(--line); border-radius: var(--r); padding: 20px; color: var(--muted); font-size: 15px; }
+
+  /* Inscription */
+  .signup { background: var(--soft); text-align: center; }
+  .signup .ctas { justify-content: center; margin-top: 22px; }
+  .privacy { max-width: 40em; margin: 18px auto 0; font-size: 14px; color: var(--muted); }
+  .form-status { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+  /* FAQ */
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--acc); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 10px 0 0; font-size: 16px; }
+
+  footer { padding: 34px 0 44px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+    .benefits { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    nav a.link { display: none; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    section { padding: 52px 0; }
+    .grid-4, .benefits, .steps { grid-template-columns: 1fr; }
+    .ctas .btn { width: 100%; text-align: center; }
+    .compare { font-size: 13.5px; }
+    .compare th, .compare td { padding: 10px 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Spot Me In, retour en haut"><span class="logo-mark" aria-hidden="true"></span><span>Spot Me In <span class="tagline">parties de soccer ouvertes</span></span></a>
+    <nav aria-label="Navigation principale">
+      <a class="link" href="#fonctionnement">Comment ça marche</a>
+      <a class="link" href="#centres">Centres sportifs</a>
+      <a class="btn btn-primary" href="#inscription">Rejoindre le pilote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Héros : clientèle, problème, offre -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Soccer amateur · Montréal</p>
+        <h1>Il te manque des joueurs&nbsp;? Rejoins une partie près de chez toi.</h1>
+        <p class="lead">Spot Me In réunit les joueurs de soccer amateurs dans des parties ouvertes à tous, sur les heures libres des petits centres sportifs du quartier. Sans club, sans groupe à connaître, sans saison à payer d'avance.</p>
+        <p class="price">15&nbsp;$ la place <s>20&nbsp;$</s><span class="small">prix visé pour le pilote</span></p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#inscription">M'inscrire au pilote</a>
+          <a class="btn btn-ghost" href="#centres">J'ai un centre sportif</a>
+        </div>
+        <p class="small">Inscription gratuite. Aucun engagement.</p>
+      </div>
+
+      <div aria-label="Aperçu de l'application (maquette)">
+        <div class="phone">
+          <div class="notch" aria-hidden="true"></div>
+          <p class="t">Ce soir, près de chez toi</p>
+          <svg viewBox="0 0 260 170" role="img" aria-label="Carte du quartier avec les parties et les terrains libres">
+            <rect width="260" height="170" fill="#DCF2E3"/>
+            <g stroke="#fff" stroke-width="6" fill="none">
+              <path d="M0 62 L260 48"/><path d="M0 128 L260 142"/><path d="M70 0 L84 170"/><path d="M188 0 L178 170"/>
+            </g>
+            <g fill="#9AA2AD"><circle cx="38" cy="30" r="6"/><circle cx="226" cy="22" r="6"/><circle cx="232" cy="98" r="6"/><circle cx="128" cy="154" r="6"/></g>
+            <circle cx="132" cy="94" r="13" fill="#15803D"/><circle cx="132" cy="94" r="5" fill="#fff"/>
+          </svg>
+          <div class="card">
+            <b>Partie ouverte à tous</b>
+            <span>19&nbsp;h · centre partenaire · 8&nbsp;min à pied</span>
+            <span>7 joueurs sur 10 · tous niveaux</span>
+            <span class="p">15&nbsp;$ au lieu de 20&nbsp;$</span>
+          </div>
+          <a class="btn btn-primary" href="#inscription">Rejoindre la partie</a>
+        </div>
+        <p class="mock-note">Maquette : le service n'est pas encore en activité.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problème -->
+  <section class="problem" aria-labelledby="pb">
+    <div class="wrap">
+      <p class="eyebrow">Le problème</p>
+      <h2 id="pb">Tu veux jouer. Le reste ne suit pas.</h2>
+      <div class="grid-4">
+        <div class="tile"><h3>Les groupes sont déjà formés</h3><p>Les groupes WhatsApp et Facebook existent, mais il faut y être invité.</p></div>
+        <div class="tile"><h3>Il manque toujours des joueurs</h3><p>Même avec un terrain, une partie tombe quand deux ou trois personnes ne viennent pas.</p></div>
+        <div class="tile"><h3>Les ligues demandent une saison</h3><p>Payer et s'engager pour des mois, alors que tu veux juste jouer cette semaine.</p></div>
+        <div class="tile"><h3>On ne sait pas où jouer</h3><p>L'information sur les terrains libres est dispersée.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expérience -->
+  <section id="fonctionnement" aria-labelledby="cm">
+    <div class="wrap">
+      <p class="eyebrow">Comment ça marche</p>
+      <h2 id="cm">Trois étapes, quelques minutes.</h2>
+      <div class="steps">
+        <div class="step"><h3>Tu vois où jouer</h3><p>Une carte des parties et des terrains libres autour de toi. Un code QR sur chaque terrain partenaire ouvre la même carte, sans rien télécharger.</p></div>
+        <div class="step"><h3>Tu rejoins une partie</h3><p>Choisis une partie ouverte à ton niveau, ou une place libre dans un groupe incomplet.</p></div>
+        <div class="step"><h3>Tu joues</h3><p>Tu paies ta place en ligne. Un rappel 1 à 2&nbsp;h avant demande à chacun de confirmer, pour que la partie soit complète.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valeur -->
+  <section style="padding-top:0" aria-labelledby="av">
+    <div class="wrap">
+      <p class="eyebrow">Ce que tu y gagnes</p>
+      <h2 id="av">Plus de temps sur le terrain, moins d'organisation.</h2>
+      <div class="benefits">
+        <div class="benefit"><h3>Jouer cette semaine</h3><p>Pas besoin d'attendre la prochaine saison ou une invitation.</p></div>
+        <div class="benefit"><h3>À ton niveau</h3><p>Chaque partie indique son niveau&nbsp;: tu sais à quoi t'attendre.</p></div>
+        <div class="benefit"><h3>Près de chez toi</h3><p>Des terrains à distance de marche ou de transport en commun.</p></div>
+        <div class="benefit"><h3>Des coéquipiers réguliers</h3><p>Une partie qui marche peut devenir ton groupe de la semaine.</p></div>
+        <div class="benefit"><h3>Moins cher</h3><p>15&nbsp;$ au lieu de 20&nbsp;$ sur les heures libres des centres partenaires.</p></div>
+        <div class="benefit"><h3>Sans engagement</h3><p>Tu joues quand tu veux. Pas d'abonnement, pas de saison.</p></div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="compare">
+          <caption class="small" style="caption-side: bottom; text-align: left; padding-top: 10px;">Comparaison établie par l'équipe à partir des solutions existantes.</caption>
+          <thead>
+            <tr><th scope="col">Pourquoi pas…</th><th scope="col">un groupe WhatsApp&nbsp;?</th><th scope="col">une ligue&nbsp;?</th><th scope="col" class="us">Spot Me In</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ouvert si tu n'as pas de groupe</td><td class="no">Non</td><td>En partie</td><td class="us">Oui</td></tr>
+            <tr><td>Sans engagement de saison</td><td class="yes">Oui</td><td class="no">Non</td><td class="us">Oui</td></tr>
+            <tr><td>Le terrain est trouvé pour toi</td><td class="no">Non</td><td class="yes">Oui</td><td class="us">Oui</td></tr>
+            <tr><td>Prix réduit sur les heures libres</td><td class="no">Non</td><td class="no">Non</td><td class="us">Oui</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Côté centres -->
+  <section id="centres" class="centres" aria-labelledby="ct">
+    <div class="wrap">
+      <p class="eyebrow">Pour les centres sportifs</p>
+      <h2 id="ct">Vos heures vides peuvent enfin rapporter.</h2>
+      <p>Vous gérez un petit centre sportif ou un terrain de soccer privé&nbsp;? Nous vous amenons des joueurs sur les créneaux que personne ne réserve.</p>
+      <ul>
+        <li><strong>Publiez vos créneaux libres</strong> en quelques minutes, depuis un tableau de bord web.</li>
+        <li><strong>Recevez 10&nbsp;$ par joueur</strong> sur une heure qui ne vous rapportait rien.</li>
+        <li><strong>Aucun frais fixe&nbsp;:</strong> nous gagnons seulement quand une place est réservée.</li>
+        <li><strong>Un relevé chaque mois</strong> des réservations que nous vous avons apportées.</li>
+      </ul>
+      <a class="btn btn-light" data-form="centre" href="#inscription">Proposer mon centre pour le pilote</a>
+    </div>
+  </section>
+
+  <!-- Données probantes (authentiques seulement) -->
+  <section aria-labelledby="pq">
+    <div class="wrap">
+      <p class="eyebrow">Pourquoi on construit ça</p>
+      <h2 id="pq">Ce que nous avons appris en parlant aux joueurs.</h2>
+      <div class="why-grid">
+        <p class="quote">Dans nos entretiens, le manque de partenaires de jeu est ressorti comme un problème plus aigu que l'accès au terrain. Sans groupe, on ne cherche même pas de terrain.</p>
+        <div class="pending">
+          <strong>Ce que disent les joueurs rencontrés</strong><br>
+          Section en cours d'élaboration. Nous y ajouterons des citations tirées de nos entretiens de validation, anonymisées et avec la permission des personnes.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appel à l'action -->
+  <section id="inscription" class="signup" aria-labelledby="ins">
+    <div class="wrap">
+      <p class="eyebrow">Le pilote</p>
+      <h2 id="ins">Sois parmi les premiers à jouer.</h2>
+      <p class="muted" style="max-width:36em;margin:0 auto">Nous lançons d'abord avec deux centres sportifs partenaires dans un même quartier de Montréal. Inscris-toi pour être invité aux premières parties.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" data-form="joueur" href="#inscription">Je joue&nbsp;: m'inscrire au pilote</a>
+        <a class="btn btn-ghost" data-form="centre" href="#inscription">Je gère un centre&nbsp;: nous contacter</a>
+      </div>
+      <p class="form-status" id="form-status" hidden>Le formulaire d'inscription sera en ligne très bientôt.</p>
+      <p class="privacy">Nous demandons seulement ton prénom, ton courriel, ton niveau et ton quartier. Ces renseignements servent uniquement à t'inviter aux parties du pilote. Nous ne les partageons avec personne, et tu peux demander leur suppression à tout moment.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section aria-labelledby="faq">
+    <div class="wrap" style="max-width:760px">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq">Questions fréquentes</h2>
+      <details><summary>Combien ça coûte&nbsp;?</summary><p>L'inscription est gratuite. Tu paies seulement ta place quand tu rejoins une partie&nbsp;: 15&nbsp;$ visés pour le pilote, au lieu de 20&nbsp;$ au tarif habituel.</p></details>
+      <details><summary>Je dois venir avec une équipe&nbsp;?</summary><p>Non, c'est tout le principe. Tu viens seul ou à deux, et la partie se complète avec d'autres joueurs.</p></details>
+      <details><summary>Il faut être bon&nbsp;?</summary><p>Non. Chaque partie indique son niveau, du débutant au joueur expérimenté.</p></details>
+      <details><summary>Et si quelqu'un ne vient pas&nbsp;?</summary><p>Un rappel 1 à 2&nbsp;h avant demande à chaque joueur de confirmer. Une cote de fiabilité encourage à prévenir en cas d'absence.</p></details>
+      <details><summary>C'est une application&nbsp;?</summary><p>Pas pour le pilote&nbsp;: tout se fait sur une page web, aussi accessible par code QR sur les terrains partenaires.</p></details>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Spot Me In</strong> (parties de soccer ouvertes) est un projet étudiant de l'Équipe A, cours 11000 Entrepreneuriat et innovation, HEC Montréal (2026). Cette page est une maquette&nbsp;: le service n'est pas encore en activité.</p>
+  </div>
+</footer>
+
+<script>
+  // Coller ici les liens publics des formulaires (Google Forms, Microsoft Forms…).
+  // Tant qu'un lien est vide, le bouton renvoie vers la section Inscription et affiche un message.
+  const LIENS = {
+    joueur: "https://docs.google.com/forms/d/e/1FAIpQLSfHqvBx3DvriZlOcuhobXzci2-hho9D9J8yEVYdGPiNWdfiwQ/viewform",
+    centre: "https://docs.google.com/forms/d/e/1FAIpQLSfHqvBx3DvriZlOcuhobXzci2-hho9D9J8yEVYdGPiNWdfiwQ/viewform"
+  };
+  const statut = document.getElementById("form-status");
+  document.querySelectorAll("[data-form]").forEach(function (a) {
+    const url = LIENS[a.dataset.form];
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.addEventListener("click", function () { statut.hidden = false; }); }
+  });
+</script>
+</body>
+</html>
