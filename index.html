@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spot Me In · Parties de soccer ouvertes à Montréal</title>
-<meta name="description" content="Rejoins une partie de soccer près de chez toi, sans groupe et sans saison à payer d'avance. Lancement à Montréal bientôt.">
+<title>Spot Me In · Soccer en terrain intérieur à Montréal</title>
+<meta name="description" content="Complète ta partie de soccer sur un terrain intérieur privé à Montréal, à 15 $ par joueur. Sans club, sans ligue, sans saison à payer d'avance.">
 <style>
   :root {
     --pitch: #0E3B2E; --acc: #15803D; --acc-d: #106631; --mint: #8EE3AE; --mint-l: #DCF2E3;
@@ -107,11 +107,23 @@
   .centres li::before { content: ""; position: absolute; left: 0; top: 20px; width: 14px; height: 3px; background: var(--mint); }
   .centres li strong { color: var(--white); }
 
-  /* Pourquoi */
-  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
-  .quote { border-left: 4px solid var(--acc); padding: 4px 0 4px 20px; font-size: 19px; }
-  .pending { border: 2px dashed var(--line); border-radius: var(--r); padding: 20px; color: var(--muted); font-size: 15px; }
-
+  /* Entretiens */
+  .stats { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 22px 0 8px; }
+  .stat b { display: block; font-size: 34px; line-height: 1.1; color: var(--acc); }
+  .stat span { font-size: 14px; color: var(--muted); }
+  .learnings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+  .learning { border: 1px solid var(--line); border-radius: var(--r); padding: 22px; display: flex; flex-direction: column; }
+  .learning h3 { font-size: 18px; }
+  .learning blockquote { margin: 0 0 16px; padding-left: 14px; border-left: 3px solid var(--mint); font-size: 15.5px; color: var(--ink); font-style: italic; }
+  .learning cite { display: block; margin-top: 6px; font-style: normal; font-size: 13px; color: var(--muted); }
+  .fix { margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+  .fix span { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); margin-bottom: 4px; }
+  .open-q { margin-top: 22px; background: var(--soft); border-radius: var(--r); padding: 18px 22px; }
+  .open-q p { margin: 0; font-size: 15.5px; color: var(--muted); }
+  .open-q strong { color: var(--ink); }
+  .centre-voice { margin-top: 22px; background: var(--pitch); color: var(--white); border-radius: var(--r); padding: 26px 28px; }
+  .centre-voice blockquote { margin: 0 0 8px; font-size: 21px; line-height: 1.35; }
+  .centre-voice p { margin: 0; font-size: 14px; color: #C5D5CD; }
   /* Inscription */
   .signup { background: var(--soft); text-align: center; }
   .signup .ctas { justify-content: center; margin-top: 22px; }
@@ -132,13 +144,17 @@
     .hero-grid { grid-template-columns: 1fr; gap: 36px; }
     .grid-4 { grid-template-columns: 1fr 1fr; }
     .benefits { grid-template-columns: 1fr 1fr; }
-    .why-grid { grid-template-columns: 1fr; }
+    .learnings { grid-template-columns: 1fr 1fr; }
     nav a.link { display: none; }
   }
   @media (max-width: 600px) {
     body { font-size: 16px; }
     section { padding: 52px 0; }
-    .grid-4, .benefits, .steps { grid-template-columns: 1fr; }
+    .grid-4, .benefits, .steps, .learnings { grid-template-columns: 1fr; }
+    .stats { flex-wrap: nowrap; gap: 16px; }
+    .stat { flex: 1 1 0; }
+    .stat b { font-size: 28px; }
+    .stat span { font-size: 12.5px; display: block; line-height: 1.35; }
     .ctas .btn { width: 100%; text-align: center; }
     .compare { font-size: 13.5px; }
     .compare th, .compare td { padding: 10px 6px; }
@@ -149,7 +165,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Spot Me In, retour en haut"><span class="logo-mark" aria-hidden="true"></span><span>Spot Me In <span class="tagline">parties de soccer ouvertes</span></span></a>
+    <a class="logo" href="#top" aria-label="Spot Me In, retour en haut"><span class="logo-mark" aria-hidden="true"></span><span>Spot Me In <span class="tagline">soccer intérieur · Montréal</span></span></a>
     <nav aria-label="Navigation principale">
       <a class="link" href="#fonctionnement">Comment ça marche</a>
       <a class="link" href="#centres">Centres sportifs</a>
@@ -164,21 +180,21 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Soccer amateur · Montréal</p>
-        <h1>Il te manque des joueurs&nbsp;? Rejoins une partie près de chez toi.</h1>
-        <p class="lead">Spot Me In réunit les joueurs de soccer amateurs dans des parties ouvertes à tous, sur les heures libres des petits centres sportifs du quartier. Sans club, sans groupe à connaître, sans saison à payer d'avance.</p>
-        <p class="price">15&nbsp;$ la place <s>20&nbsp;$</s><span class="small">prix prévu au lancement</span></p>
+        <p class="eyebrow">Soccer amateur · Terrains intérieurs privés · Montréal</p>
+        <h1>Il te manque des joueurs&nbsp;? Complète ta partie sur un terrain intérieur.</h1>
+        <p class="lead">Spot Me In affiche les heures libres des petits centres sportifs privés de Montréal et te place dans une partie à ton niveau, jusqu'à 3&nbsp;h avant. Sans club, sans ligue, sans saison à payer d'avance.</p>
+        <p class="price">15&nbsp;$ par joueur <s>20&nbsp;$</s><span class="small">débité seulement si la partie est confirmée</span></p>
         <div class="ctas">
           <a class="btn btn-primary" href="#inscription">Réserver ma place</a>
           <a class="btn btn-ghost" href="#centres">Devenir centre partenaire</a>
         </div>
-        <p class="small">Lancement à Montréal bientôt. Inscription gratuite, aucun engagement.</p>
+        <p class="small">Prix prévu au lancement à Montréal. Inscription gratuite, aucun engagement.</p>
       </div>
 
       <div aria-label="Aperçu de l'application (maquette)">
         <div class="phone">
           <div class="notch" aria-hidden="true"></div>
-          <p class="t">Ce soir, près de chez toi</p>
+          <p class="t">Ce soir, terrains intérieurs près de toi</p>
           <svg viewBox="0 0 260 170" role="img" aria-label="Carte du quartier avec les parties et les terrains libres">
             <rect width="260" height="170" fill="#DCF2E3"/>
             <g stroke="#fff" stroke-width="6" fill="none">
@@ -188,10 +204,10 @@
             <circle cx="132" cy="94" r="13" fill="#15803D"/><circle cx="132" cy="94" r="5" fill="#fff"/>
           </svg>
           <div class="card">
-            <b>Partie ouverte à tous</b>
-            <span>19&nbsp;h · centre partenaire · 8&nbsp;min à pied</span>
-            <span>7 joueurs sur 10 · tous niveaux</span>
-            <span class="p">15&nbsp;$ au lieu de 20&nbsp;$</span>
+            <b>Partie à compléter · 5 contre 5</b>
+            <span>19&nbsp;h à 20&nbsp;h · 8&nbsp;min à pied</span>
+            <span>7 joueurs sur 10 · intermédiaire · mixte</span>
+            <span class="p">15&nbsp;$ par joueur au lieu de 20&nbsp;$</span>
           </div>
           <a class="btn btn-primary" href="#inscription">Rejoindre la partie</a>
         </div>
@@ -220,9 +236,9 @@
       <p class="eyebrow">Comment ça marche</p>
       <h2 id="cm">Trois étapes, quelques minutes.</h2>
       <div class="steps">
-        <div class="step"><h3>Tu vois où jouer</h3><p>Une carte des parties et des terrains libres autour de toi. Un code QR sur chaque terrain partenaire ouvre la même carte, sans rien télécharger.</p></div>
-        <div class="step"><h3>Tu rejoins une partie</h3><p>Choisis une partie ouverte à ton niveau, ou une place libre dans un groupe incomplet.</p></div>
-        <div class="step"><h3>Tu joues</h3><p>Tu paies ta place en ligne. Un rappel 1 à 2&nbsp;h avant demande à chacun de confirmer, pour que la partie soit complète.</p></div>
+        <div class="step"><h3>Tu vois où jouer</h3><p>Une carte des parties et des terrains intérieurs libres autour de toi, réservables jusqu'à 3&nbsp;h avant. Un code QR sur chaque terrain partenaire ouvre la même carte, sans rien télécharger.</p></div>
+        <div class="step"><h3>Tu rejoins une partie</h3><p>Choisis une partie à ton niveau, ou une place libre dans un groupe incomplet. Avant de payer, tu vois le niveau du groupe et s'il est mixte.</p></div>
+        <div class="step"><h3>Tu joues</h3><p>Tu n'es débité que lorsque la partie est confirmée, dès 6 joueurs sur 10. Un rappel 1 à 2&nbsp;h avant demande à chacun de confirmer sa présence.</p></div>
       </div>
     </div>
   </section>
@@ -235,9 +251,9 @@
       <div class="benefits">
         <div class="benefit"><h3>Jouer cette semaine</h3><p>Pas besoin d'attendre la prochaine saison ou une invitation.</p></div>
         <div class="benefit"><h3>À ton niveau</h3><p>Chaque partie indique son niveau&nbsp;: tu sais à quoi t'attendre.</p></div>
-        <div class="benefit"><h3>Près de chez toi</h3><p>Des terrains à distance de marche ou de transport en commun.</p></div>
+        <div class="benefit"><h3>Toute l'année</h3><p>Des terrains intérieurs près de chez toi, même en plein hiver.</p></div>
         <div class="benefit"><h3>Des coéquipiers réguliers</h3><p>Une partie qui marche peut devenir ton groupe de la semaine.</p></div>
-        <div class="benefit"><h3>Moins cher</h3><p>15&nbsp;$ au lieu de 20&nbsp;$ sur les heures libres des centres partenaires.</p></div>
+        <div class="benefit"><h3>Moins cher</h3><p>15&nbsp;$ par joueur au lieu de 20&nbsp;$, sur les heures libres des centres partenaires.</p></div>
         <div class="benefit"><h3>Sans engagement</h3><p>Tu joues quand tu veux. Pas d'abonnement, pas de saison.</p></div>
       </div>
 
@@ -274,18 +290,60 @@
     </div>
   </section>
 
-  <!-- Données probantes (authentiques seulement) -->
-  <section aria-labelledby="pq">
+  <!-- Données probantes : 8 entretiens de validation réels (1er au 6 déc. 2026), citations anonymisées -->
+  <section id="entretiens" class="learn" aria-labelledby="pq">
     <div class="wrap">
-      <p class="eyebrow">Pourquoi on construit ça</p>
-      <h2 id="pq">Ce que nous avons appris en parlant aux joueurs.</h2>
-      <div class="why-grid">
-        <p class="quote">Dans nos entretiens, le manque de partenaires de jeu est ressorti comme un problème plus aigu que l'accès au terrain. Sans groupe, on ne cherche même pas de terrain.</p>
-        <div class="pending">
-          <strong>Ce que disent les joueurs rencontrés</strong><br>
-          Section en cours d'élaboration. Nous y ajouterons des citations tirées de nos entretiens de validation, anonymisées et avec la permission des personnes.
-        </div>
+      <p class="eyebrow">Ce que nous avons appris</p>
+      <h2 id="pq">Nous avons montré cette page à des joueurs et à un centre sportif. Voici ce qu'ils nous ont appris.</h2>
+      <div class="stats">
+        <div class="stat"><b>8</b><span>entretiens, du 1<sup>er</sup> au 6&nbsp;décembre 2026</span></div>
+        <div class="stat"><b>7</b><span>joueurs et joueuses de soccer amateurs</span></div>
+        <div class="stat"><b>1</b><span>cofondateur d'un centre privé de soccer à 5</span></div>
       </div>
+
+      <div class="learnings">
+        <article class="learning">
+          <h3>Il manque des joueurs, et les terrains libres sont introuvables</h3>
+          <blockquote>«&nbsp;La moitié de mes parties tombent à l'eau parce qu'on est 7 au lieu de 10.&nbsp;»<cite>Joueur qui organise les parties de son groupe</cite></blockquote>
+          <p class="fix"><span>Ce qu'on fait</span>Tu peux ouvrir ton groupe incomplet à d'autres joueurs, et voir tous les terrains libres au même endroit.</p>
+        </article>
+        <article class="learning">
+          <h3>Rencontrer des gens compte autant que le prix</h3>
+          <blockquote>«&nbsp;Pour moi, le prix compte moins que de trouver des gens avec qui jouer régulièrement.&nbsp;»<cite>Joueuse de futsal, groupe mixte</cite></blockquote>
+          <p class="fix"><span>Ce qu'on retient</span>6 personnes sur 8 ont parlé d'elles-mêmes de se faire de nouveaux partenaires de jeu.</p>
+        </article>
+        <article class="learning">
+          <h3>Payer avant d'être sûr de jouer faisait peur</h3>
+          <blockquote>«&nbsp;Si ma réservation n'est pas prise, je perds mon argent. J'ai directement senti un danger sur mon portefeuille.&nbsp;»<cite>Habitué des terrains privés</cite></blockquote>
+          <p class="fix"><span>Ce qu'on a changé</span>Aucun débit avant que la partie soit confirmée (6 joueurs sur 10), et c'est écrit dès le haut de la page.</p>
+        </article>
+        <article class="learning">
+          <h3>Jouer avec des inconnus demande un peu de confiance</h3>
+          <blockquote>«&nbsp;Je serais plus à l'aise de m'inscrire si je voyais que le groupe est mixte avant de payer.&nbsp;»<cite>Joueuse de futsal, groupe mixte</cite></blockquote>
+          <p class="fix"><span>Ce qu'on a changé</span>Le niveau et la composition du groupe sont visibles avant de payer, et l'organisateur accepte ou non d'autres joueurs.</p>
+        </article>
+        <article class="learning">
+          <h3>On se décide souvent le jour même</h3>
+          <blockquote>«&nbsp;Si je peux réserver 3&nbsp;h avant, c'est encore mieux, on se décide souvent l'après-midi même.&nbsp;»<cite>Joueur qui organise les parties de son groupe</cite></blockquote>
+          <p class="fix"><span>Ce qu'on a changé</span>Réservation jusqu'à 3&nbsp;h avant au lieu de 5&nbsp;h. Le centre rencontré le demandait aussi.</p>
+        </article>
+        <article class="learning">
+          <h3>Notre ancien titre faisait penser à des terrains publics</h3>
+          <blockquote>«&nbsp;Faudrait mettre plus en évidence qu'il s'agit de parties en terrains intérieurs.&nbsp;»<cite>Joueur de soccer amateur</cite></blockquote>
+          <p class="fix"><span>Ce qu'on a changé</span>«&nbsp;Terrains intérieurs privés&nbsp;» et le prix par joueur sont maintenant annoncés dès le haut de la page.</p>
+        </article>
+      </div>
+
+      <div class="open-q">
+        <p><strong>Encore à valider&nbsp;: le prix.</strong> Trois joueurs sur sept trouvent 15&nbsp;$ élevé et visent plutôt 5 à 10&nbsp;$, surtout l'été, quand on peut jouer dehors gratuitement. D'autres le jugent raisonnable pour un terrain intérieur. Nous le testerons pendant les premières parties.</p>
+      </div>
+
+      <div class="centre-voice">
+        <blockquote>«&nbsp;Il y a tellement de créneaux vides, surtout quand on n'est pas trop connus, que ce serait un game changer pour nous.&nbsp;»</blockquote>
+        <p>Cofondateur d'un centre privé de soccer à 5, à Montréal</p>
+      </div>
+
+      <p class="small" style="margin-top:18px">Entretiens individuels de 5 à 15&nbsp;minutes menés par l'Équipe A (cours 11000, HEC Montréal), en personne, en visioconférence ou au téléphone. Citations anonymisées, avec le consentement des personnes.</p>
     </div>
   </section>
 
@@ -294,7 +352,7 @@
     <div class="wrap">
       <p class="eyebrow">Premières parties</p>
       <h2 id="ins">Sois parmi les premiers à jouer.</h2>
-      <p class="muted" style="max-width:36em;margin:0 auto">Nous lançons d'abord avec deux centres sportifs partenaires dans un même quartier de Montréal. Inscris-toi pour être invité aux premières parties.</p>
+      <p class="muted" style="max-width:36em;margin:0 auto">Nous prévoyons de commencer avec deux centres sportifs privés dans un même quartier de Montréal. Inscris-toi pour être invité aux premières parties.</p>
       <div class="ctas">
         <a class="btn btn-primary" data-form="joueur" href="#inscription">Je joue&nbsp;: réserver ma place</a>
         <a class="btn btn-ghost" data-form="centre" href="#inscription">Je gère un centre&nbsp;: nous contacter</a>
@@ -309,9 +367,12 @@
     <div class="wrap" style="max-width:760px">
       <p class="eyebrow">Questions</p>
       <h2 id="faq">Questions fréquentes</h2>
-      <details><summary>Combien ça coûte&nbsp;?</summary><p>L'inscription est gratuite. Tu paies seulement ta place quand tu rejoins une partie&nbsp;: 15&nbsp;$ prévus au lancement, au lieu de 20&nbsp;$ au tarif habituel.</p></details>
-      <details><summary>Je dois venir avec une équipe&nbsp;?</summary><p>Non, c'est tout le principe. Tu viens seul ou à deux, et la partie se complète avec d'autres joueurs.</p></details>
-      <details><summary>Il faut être bon&nbsp;?</summary><p>Non. Chaque partie indique son niveau, du débutant au joueur expérimenté.</p></details>
+      <details><summary>Combien ça coûte&nbsp;?</summary><p>L'inscription est gratuite. Ta place coûte 15&nbsp;$ par joueur (prix prévu au lancement), au lieu d'environ 20&nbsp;$ au tarif habituel du centre.</p></details>
+      <details><summary>Quand est-ce que je suis débité&nbsp;?</summary><p>Seulement quand la partie est confirmée, c'est-à-dire dès que 6 joueurs sur 10 sont inscrits. Si la partie n'est pas confirmée, tu ne paies rien.</p></details>
+      <details><summary>Une partie dure combien de temps&nbsp;?</summary><p>Une heure, sur un terrain intérieur réservé dans un centre partenaire. Tu peux t'inscrire jusqu'à 3&nbsp;h avant le début.</p></details>
+      <details><summary>Je dois venir avec une équipe&nbsp;?</summary><p>Non, c'est tout le principe. Tu viens seul ou à deux, et la partie se complète avec d'autres joueurs. Si tu as déjà un groupe incomplet, tu peux aussi l'ouvrir à d'autres joueurs.</p></details>
+      <details><summary>Je peux savoir avec qui je vais jouer&nbsp;?</summary><p>Oui. Avant de payer, tu vois le niveau de la partie et si le groupe est mixte. Et si c'est ton groupe qui est incomplet, c'est toi qui décides d'accepter ou non d'autres joueurs.</p></details>
+      <details><summary>Il faut être bon&nbsp;?</summary><p>Non. Chaque partie indique son niveau&nbsp;: débutant, intermédiaire ou expérimenté.</p></details>
       <details><summary>Et si quelqu'un ne vient pas&nbsp;?</summary><p>Un rappel 1 à 2&nbsp;h avant demande à chaque joueur de confirmer. Une cote de fiabilité encourage à prévenir en cas d'absence.</p></details>
       <details><summary>C'est une application&nbsp;?</summary><p>Pas au lancement&nbsp;: tout se fait sur une page web, aussi accessible par code QR sur les terrains partenaires.</p></details>
     </div>
@@ -321,7 +382,7 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>Spot Me In</strong> (parties de soccer ouvertes) est un projet étudiant de l'Équipe A, cours 11000 Entrepreneuriat et innovation, HEC Montréal (2026). Cette page est une maquette&nbsp;: le service n'est pas encore en activité.</p>
+    <p><strong>Spot Me In</strong> est un projet étudiant de l'Équipe A, cours 11000 Entrepreneuriat et innovation, HEC Montréal (2026). Cette page est une maquette&nbsp;: le service n'est pas encore en activité.</p>
   </div>
 </footer>
 
