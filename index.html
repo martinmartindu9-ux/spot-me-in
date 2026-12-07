@@ -111,14 +111,18 @@
   .stats { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 22px 0 8px; }
   .stat b { display: block; font-size: 34px; line-height: 1.1; color: var(--acc); }
   .stat span { font-size: 14px; color: var(--muted); }
-  .learnings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
-  .learning { border: 1px solid var(--line); border-radius: var(--r); padding: 22px; display: flex; flex-direction: column; }
-  .learning h3 { font-size: 18px; }
-  .learning blockquote { margin: 0 0 16px; padding-left: 14px; border-left: 3px solid var(--mint); font-size: 15.5px; color: var(--ink); font-style: italic; }
-  .learning cite { display: block; margin-top: 6px; font-style: normal; font-size: 13px; color: var(--muted); }
-  .fix { margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
-  .fix span { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); margin-bottom: 4px; }
-  .open-q { margin-top: 22px; background: var(--soft); border-radius: var(--r); padding: 18px 22px; }
+  .thread { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 48px; margin-top: 34px; }
+  .convo { display: flex; flex-direction: column; }
+  .topic { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; margin: 0 0 12px; }
+  .topic span { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--mint-l); color: var(--acc); font-size: 14px; font-weight: 700; display: grid; place-items: center; }
+  .bubble { position: relative; max-width: 86%; padding: 13px 16px; border-radius: 18px; font-size: 15.5px; line-height: 1.45; }
+  .bubble.them { background: var(--soft); border: 1px solid var(--line); border-bottom-left-radius: 4px; align-self: flex-start; }
+  .bubble.them::before { content: "«\00a0"; color: var(--acc); font-weight: 700; }
+  .bubble.them::after { content: "\00a0»"; color: var(--acc); font-weight: 700; }
+  .who { font-size: 13px; color: var(--muted); margin: 6px 0 12px 4px; }
+  .bubble.us { background: var(--acc); color: var(--white); border-bottom-right-radius: 4px; align-self: flex-end; }
+  .bubble.us b { display: block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mint); margin-bottom: 3px; }  .open-q { margin-top: 38px; background: var(--soft); border-radius: var(--r); padding: 18px 22px; display: flex; gap: 16px; align-items: flex-start; }
+  .q-mark { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--white); font-weight: 700; display: grid; place-items: center; }
   .open-q p { margin: 0; font-size: 15.5px; color: var(--muted); }
   .open-q strong { color: var(--ink); }
   .centre-voice { margin-top: 22px; background: var(--pitch); color: var(--white); border-radius: var(--r); padding: 26px 28px; }
@@ -144,13 +148,14 @@
     .hero-grid { grid-template-columns: 1fr; gap: 36px; }
     .grid-4 { grid-template-columns: 1fr 1fr; }
     .benefits { grid-template-columns: 1fr 1fr; }
-    .learnings { grid-template-columns: 1fr 1fr; }
+    .thread { grid-template-columns: 1fr; max-width: 620px; }
     nav a.link { display: none; }
   }
   @media (max-width: 600px) {
     body { font-size: 16px; }
     section { padding: 52px 0; }
-    .grid-4, .benefits, .steps, .learnings { grid-template-columns: 1fr; }
+    .grid-4, .benefits, .steps { grid-template-columns: 1fr; }
+    .bubble { max-width: 92%; }
     .stats { flex-wrap: nowrap; gap: 16px; }
     .stat { flex: 1 1 0; }
     .stat b { font-size: 28px; }
@@ -301,40 +306,46 @@
         <div class="stat"><b>1</b><span>cofondateur d'un centre privé de soccer à 5</span></div>
       </div>
 
-      <div class="learnings">
-        <article class="learning">
-          <h3>Il manque des joueurs, et les terrains libres sont introuvables</h3>
-          <blockquote>«&nbsp;La moitié de mes parties tombent à l'eau parce qu'on est 7 au lieu de 10.&nbsp;»<cite>Joueur qui organise les parties de son groupe</cite></blockquote>
-          <p class="fix"><span>Ce qu'on fait</span>Tu peux ouvrir ton groupe incomplet à d'autres joueurs, et voir tous les terrains libres au même endroit.</p>
-        </article>
-        <article class="learning">
-          <h3>Rencontrer des gens compte autant que le prix</h3>
-          <blockquote>«&nbsp;Pour moi, le prix compte moins que de trouver des gens avec qui jouer régulièrement.&nbsp;»<cite>Joueuse de futsal, groupe mixte</cite></blockquote>
-          <p class="fix"><span>Ce qu'on retient</span>6 personnes sur 8 ont parlé d'elles-mêmes de se faire de nouveaux partenaires de jeu.</p>
-        </article>
-        <article class="learning">
-          <h3>Payer avant d'être sûr de jouer faisait peur</h3>
-          <blockquote>«&nbsp;Si ma réservation n'est pas prise, je perds mon argent. J'ai directement senti un danger sur mon portefeuille.&nbsp;»<cite>Habitué des terrains privés</cite></blockquote>
-          <p class="fix"><span>Ce qu'on a changé</span>Aucun débit avant que la partie soit confirmée (6 joueurs sur 10), et c'est écrit dès le haut de la page.</p>
-        </article>
-        <article class="learning">
-          <h3>Jouer avec des inconnus demande un peu de confiance</h3>
-          <blockquote>«&nbsp;Je serais plus à l'aise de m'inscrire si je voyais que le groupe est mixte avant de payer.&nbsp;»<cite>Joueuse de futsal, groupe mixte</cite></blockquote>
-          <p class="fix"><span>Ce qu'on a changé</span>Le niveau et la composition du groupe sont visibles avant de payer, et l'organisateur accepte ou non d'autres joueurs.</p>
-        </article>
-        <article class="learning">
-          <h3>On se décide souvent le jour même</h3>
-          <blockquote>«&nbsp;Si je peux réserver 3&nbsp;h avant, c'est encore mieux, on se décide souvent l'après-midi même.&nbsp;»<cite>Joueur qui organise les parties de son groupe</cite></blockquote>
-          <p class="fix"><span>Ce qu'on a changé</span>Réservation jusqu'à 3&nbsp;h avant au lieu de 5&nbsp;h. Le centre rencontré le demandait aussi.</p>
-        </article>
-        <article class="learning">
-          <h3>Notre ancien titre faisait penser à des terrains publics</h3>
-          <blockquote>«&nbsp;Faudrait mettre plus en évidence qu'il s'agit de parties en terrains intérieurs.&nbsp;»<cite>Joueur de soccer amateur</cite></blockquote>
-          <p class="fix"><span>Ce qu'on a changé</span>«&nbsp;Terrains intérieurs privés&nbsp;» et le prix par joueur sont maintenant annoncés dès le haut de la page.</p>
-        </article>
+      <div class="thread">
+        <div class="convo">
+          <p class="topic"><span>1</span>Il manque des joueurs</p>
+          <div class="bubble them">La moitié de mes parties tombent à l'eau parce qu'on est 7 au lieu de 10.</div>
+          <p class="who">Joueur qui organise les parties de son groupe</p>
+          <div class="bubble us"><b>Spot Me In</b>Ouvre ton groupe incomplet à d'autres joueurs de ton niveau.</div>
+        </div>
+        <div class="convo">
+          <p class="topic"><span>2</span>On vient aussi pour les gens</p>
+          <div class="bubble them">Pour moi, le prix compte moins que de trouver des gens avec qui jouer régulièrement.</div>
+          <p class="who">Joueuse de futsal, groupe mixte</p>
+          <div class="bubble us"><b>Spot Me In</b>6 personnes sur 8 nous en ont parlé. Une partie qui marche peut devenir ton groupe de la semaine.</div>
+        </div>
+        <div class="convo">
+          <p class="topic"><span>3</span>La peur de payer pour rien</p>
+          <div class="bubble them">Si ma réservation n'est pas prise, je perds mon argent. J'ai directement senti un danger sur mon portefeuille.</div>
+          <p class="who">Habitué des terrains privés</p>
+          <div class="bubble us"><b>Spot Me In</b>Tu n'es débité que si la partie est confirmée, à 6 joueurs sur 10.</div>
+        </div>
+        <div class="convo">
+          <p class="topic"><span>4</span>Jouer avec des inconnus</p>
+          <div class="bubble them">Je serais plus à l'aise de m'inscrire si je voyais que le groupe est mixte avant de payer.</div>
+          <p class="who">Joueuse de futsal, groupe mixte</p>
+          <div class="bubble us"><b>Spot Me In</b>Niveau et mixité du groupe visibles avant de payer. L'organisateur accepte ou non d'autres joueurs.</div>
+        </div>
+        <div class="convo">
+          <p class="topic"><span>5</span>On se décide le jour même</p>
+          <div class="bubble them">Si je peux réserver 3&nbsp;h avant, c'est encore mieux, on se décide souvent l'après-midi même.</div>
+          <p class="who">Joueur qui organise les parties de son groupe</p>
+          <div class="bubble us"><b>Spot Me In</b>Réservation jusqu'à 3&nbsp;h avant, au lieu de 5&nbsp;h. Le centre rencontré le voulait aussi.</div>
+        </div>
+        <div class="convo">
+          <p class="topic"><span>6</span>Public ou privé&nbsp;?</p>
+          <div class="bubble them">Faudrait mettre plus en évidence qu'il s'agit de parties en terrains intérieurs.</div>
+          <p class="who">Joueur de soccer amateur</p>
+          <div class="bubble us"><b>Spot Me In</b>«&nbsp;Terrains intérieurs privés&nbsp;» et le prix par joueur sont maintenant en haut de la page.</div>
+        </div>
       </div>
-
       <div class="open-q">
+        <span class="q-mark" aria-hidden="true">?</span>
         <p><strong>Encore à valider&nbsp;: le prix.</strong> Trois joueurs sur sept trouvent 15&nbsp;$ élevé et visent plutôt 5 à 10&nbsp;$, surtout l'été, quand on peut jouer dehors gratuitement. D'autres le jugent raisonnable pour un terrain intérieur. Nous le testerons pendant les premières parties.</p>
       </div>
 
